@@ -1,0 +1,64 @@
+{
+  "productos": [
+    {
+      "id": "silla-de-ruedas-estandar",
+      "nombre": "Silla de Ruedas Estándar",
+      "stock": 23,
+      "precio": 500
+    },
+    {
+      "id": "andador-plegable-con-ruedas",
+      "nombre": "Andador Plegable con Ruedas",
+      "stock": 8,
+      "precio": 120
+    },
+    {
+      "id": "rodillera-de-compresion-ajustable",
+      "nombre": "Rodillera de Compresión Ajustable",
+      "stock": 25,
+      "precio": 80
+    },
+    {
+      "id": "scooter-electrico-de-3-ruedas",
+      "nombre": "Scooter Eléctrico de 3 Ruedas",
+      "stock": 3,
+      "precio": 900
+    },
+    {
+      "id": "silla-de-ruedas-liviana-30-off",
+      "nombre": "Silla de Ruedas Liviana (30% OFF)",
+      "stock": 7,
+      "precio": 400
+    },
+    {
+      "id": "andador-plegable-30-off",
+      "nombre": "Andador Plegable (30% OFF)",
+      "stock": 12,
+      "precio": 85
+    },
+    {
+      "id": "rodillera-de-compresion-25-off",
+      "nombre": "Rodillera de Compresión (25% OFF)",
+      "stock": 20,
+      "precio": 60
+    },
+    {
+      "id": "scooter-electrico-3-ruedas-17-off",
+      "nombre": "Scooter Eléctrico 3 Ruedas (17% OFF)",
+      "stock": 2,
+      "precio": 750
+    },
+    {
+      "id": "almohadon-antiescaras-50-off",
+      "nombre": "Almohadón Antiescaras (50% OFF)",
+      "stock": 40,
+      "precio": 45
+    },
+    {
+      "id": "tensimetro-digital-20-off",
+      "nombre": "Tensiómetro Digital (20% OFF)",
+      "stock": 18,
+      "precio": 95
+    }
+  ]
+}

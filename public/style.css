@@ -1,0 +1,937 @@
+/* ======================================= */
+/* 1. VARIABLES CSS GLOBALES Y RESET BÁSICO */
+/* ======================================= */
+
+:root {
+    --primary-color: #007bff; /* Azul vibrante */
+    --secondary-color: #6c757d; /* Gris para texto secundario */
+    --background-light: #f8f9fa; /* Fondo claro */
+    --text-dark: #343a40; /* Texto oscuro */
+    --border-color: #dee2e6; /* Color de borde */
+    --color-oferta: #dc3545; /* Rojo de oferta */
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --font-family: 'Arial', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+h1, h2, h3 {
+    margin-bottom: var(--spacing-md);
+}
+
+p {
+    margin-bottom: var(--spacing-sm);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Enlaces CTA general (usado en Home y Contacto) */
+.cta-button {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border: none; /* Asegura que el botón no tenga borde extra */
+}
+.cta-button:hover {
+    background-color: #0056b3;
+}
+
+
+/* ======================================= */
+/* 2. ESTILOS DE HEADER Y FOOTER (GLOBALES) */
+/* ======================================= */
+
+.site-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: var(--spacing-md) 0;
+    text-align: center;
+}
+
+.site-header h1 {
+    margin-bottom: var(--spacing-md);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.site-footer {
+    background-color: var(--text-dark);
+    color: white;
+    text-align: center;
+    padding: var(--spacing-md) 0;
+    margin-top: var(--spacing-lg);
+}
+
+
+/* ======================================= */
+/* 3. ESTILOS DE LISTADO DE PRODUCTOS/OFERTAS */
+/* (productos.html y ofertas.html)          */
+/* ======================================= */
+
+.main-content {
+    display: flex;
+    flex-direction: column; 
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg) 0;
+}
+
+/* Sidebar y Filtros */
+.sidebar {
+    background-color: white;
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.filter-group {
+    margin-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--spacing-md);
+}
+
+.filter-group:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.filter-group ul {
+    list-style: none;
+}
+
+.filter-group li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.filter-group label {
+    margin-left: var(--spacing-sm);
+}
+
+.clear-filters {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.clear-filters:hover {
+    background-color: #5a6268;
+}
+
+#price-range {
+    width: 100%;
+    margin-top: var(--spacing-sm);
+}
+
+/* Grilla de Productos/Ofertas */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background-light);
+    position: relative; /* Para la leyenda */
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-image figcaption {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: var(--spacing-sm);
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    font-size: 0.9rem;
+    display: none;
+}
+
+.product-card:hover .product-image figcaption {
+    display: block;
+}
+
+.product-info {
+    padding: var(--spacing-md);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.product-description {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    flex-grow: 1;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.add-to-cart {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+.add-to-cart:hover {
+    background-color: #0056b3;
+}
+
+
+/* ======================================= */
+/* 4. ESTILOS ESPECÍFICOS DE INICIO (index.html) */
+/* ======================================= */
+
+.hero-banner {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 8px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.hero-banner .cta-button {
+    background: white;
+    color: var(--primary-color);
+    margin-top: 15px;
+}
+
+/* Grilla de Categorías Destacadas */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.category-item {
+    text-align: center;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s;
+    background-color: white;
+    font-weight: bold;
+}
+.category-item:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.1);
+}
+
+/* Estilos de Precios para Ofertas (usado en index.html y ofertas.html) */
+.old-price {
+    text-decoration: line-through;
+    color: var(--secondary-color);
+    font-size: 0.9em;
+}
+
+.new-price {
+    font-size: 1.5em;
+    color: var(--color-oferta); /* Rojo de oferta */
+    font-weight: bold;
+}
+
+.see-more-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.1em;
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+
+/* ======================================= */
+/* 5. ESTILOS DE INSTITUCIONAL (institucional.html) */
+/* ======================================= */
+
+.institutional-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.mission, .vision-values {
+    margin-bottom: auto;
+}
+ul{
+    list-style-type: none;
+
+}
+
+/* Estilos para el icono flotante fijo */
+.floating-icon-btn {
+    /* 1. Propiedad clave: lo fija en la ventana del navegador */
+    position: fixed; 
+    
+    /* 2. Definir la posición (ej. esquina inferior derecha) */
+    bottom: 20px; 
+    right: 20px;
+    
+    /* 3. Estilo visual */
+
+    background-image: url(/img/icons8-whatsapp-50.png); /* Ícono de WhatsApp */
+    background-repeat: no-repeat;
+    background-position: center;
+   
+    background-color: #3e4d44; /* Color de fondo (ej. Verde WhatsApp) */
+    color: white;
+    width: 60px; /* Tamaño del círculo */
+    height: 60px;
+    border-radius: 50%; /* Lo convierte en un círculo */
+    display: flex; /* Para centrar el ícono interno */
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; 
+    font-size: 28px; /* Tamaño del ícono */
+    
+    /* 4. Asegurar que esté por encima de todo */
+    z-index: 1000; 
+    
+    /* 5. Efecto sutil para elegancia */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.floating-icon-btn:hover {
+    transform: scale(1.1); /* Agranda ligeramente al pasar el ratón */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+a {
+    text-decoration:none;
+    color: white;
+    padding:5px 20px 5px 10px;
+}
+
+a:hover {
+    text-decoration:underline;
+}
+
+/* ======================================= */
+/* 6. ESTILOS DE FACTURA (factura.html) */
+/* ======================================= */
+#invoice-box {
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+    border: 1px solid #eee;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+table {
+    width: 100%;
+    line-height: inherit;
+    text-align: left;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th {
+    background: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+    padding: 10px;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.totals {
+    text-align: right;
+    margin-top: 20px;
+}
+
+/* ======================================= */
+/* CARRITO DE COMPRAS FLOTANTE */
+/* ======================================= */
+
+/* Botón flotante del carrito */
+.floating-cart-btn {
+    position: fixed;
+    bottom: 90px;
+    right: 15px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.floating-cart-btn:hover {
+    background-color: #0056b3;
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.floating-cart-btn:active {
+    transform: scale(0.95);
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--color-oferta);
+    color: white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border: 2px solid white;
+}
+
+/* Modal del carrito */
+.cart-modal {
+    display: none;
+    position: fixed;
+    z-index: 101;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.cart-modal.active {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.cart-modal-content {
+    background-color: white;
+    width: 100%;
+    max-width: 450px;
+    height: 85vh;
+    padding: var(--spacing-lg);
+    border-radius: 16px 16px 0 0;
+    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.3s ease;
+    overflow-y: auto;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+.close-cart-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-md);
+    align-self: flex-end;
+    transition: color 0.2s ease;
+}
+
+.close-cart-btn:hover {
+    color: var(--primary-color);
+}
+
+.cart-modal-content h2 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    font-size: 1.5rem;
+}
+
+.cart-items {
+    list-style: none;
+    margin-bottom: var(--spacing-lg);
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+}
+
+.cart-items li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--border-color);
+    gap: var(--spacing-md);
+}
+
+.cart-items li:last-child {
+    border-bottom: none;
+}
+
+.cart-item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.item-qty {
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+}
+
+.cart-item-price {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    white-space: nowrap;
+}
+
+.empty-cart {
+    text-align: center;
+    color: var(--secondary-color);
+    font-style: italic;
+    padding: var(--spacing-lg) 0;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    transition: transform 0.2s ease;
+}
+
+.btn-remove:hover {
+    transform: scale(1.3);
+}
+
+.cart-total {
+    background: linear-gradient(135deg, var(--background-light), #e8f0fe);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    border: 2px solid var(--primary-color);
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.checkout-btn:hover {
+    background: linear-gradient(135deg, #0056b3, #003d82);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+}
+
+.checkout-btn:active {
+    transform: translateY(0);
+}
+
+/* Estilos antiguos para compatibilidad */
+.shopping-cart,
+.shopping-cart-sidebar {
+    background-color: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.shopping-cart h2,
+.shopping-cart-sidebar h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: var(--spacing-sm);
+}
+
+/* ======================================= */
+/* PÁGINA DE FACTURA */
+/* ======================================= */
+
+.invoice-page {
+    max-width: 900px;
+    margin: 2rem auto;
+}
+
+#invoice-box {
+    background: white;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.invoice-header h1 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.invoice-num {
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+}
+
+.invoice-date {
+    text-align: right;
+    color: var(--secondary-color);
+}
+
+.company-info,
+.client-info,
+.items-section,
+.totals-section,
+.invoice-actions,
+.invoice-note {
+    margin-bottom: 1.5rem;
+}
+
+.company-info h3,
+.client-info h3,
+.items-section h3 {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.client-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    color: var(--text-dark);
+}
+
+.form-control {
+    padding: 0.7rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: var(--font-family);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* Tabla de factura */
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+.invoice-table thead {
+    background-color: var(--background-light);
+}
+
+.invoice-table th {
+    padding: 0.7rem;
+    text-align: left;
+    font-weight: bold;
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.invoice-table td {
+    padding: 0.7rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.invoice-table tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-muted {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+/* Sección de totales */
+.totals {
+    background-color: var(--background-light);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    font-size: 1rem;
+}
+
+.total-row span:first-child {
+    flex: 1;
+}
+
+.total-row span:last-child {
+    text-align: right;
+    min-width: 100px;
+}
+
+.total-final {
+    border-top: 2px solid var(--border-color);
+    padding-top: 1rem;
+    margin-top: 1rem;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+}
+
+/* Botones de factura */
+.invoice-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-download-pdf,
+.btn-print,
+.btn-continue {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-download-pdf {
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+    color: white;
+    font-weight: bold;
+}
+
+.btn-download-pdf:hover {
+    background: linear-gradient(135deg, #0056b3, #003d82);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+}
+
+.btn-print {
+    background-color: var(--secondary-color);
+    color: white;
+    font-weight: bold;
+}
+
+.btn-print:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+
+.btn-continue {
+    background-color: var(--border-color);
+    color: var(--text-dark);
+    font-weight: bold;
+}
+
+.btn-continue:hover {
+    background-color: #d4d8db;
+    transform: translateY(-2px);
+}
+
+.invoice-note {
+    text-align: center;
+    padding: 1rem;
+    background-color: rgba(0, 123, 255, 0.05);
+    border-radius: 6px;
+    border: 1px dashed var(--primary-color);
+}
+
+.invoice-note p {
+    margin: 0.3rem 0;
+    color: var(--text-dark);
+}
+
+/* Estilos para impresión */
+@media print {
+    body {
+        background: white;
+    }
+
+    .site-header,
+    .site-footer,
+    .invoice-actions {
+        display: none;
+    }
+
+    #invoice-box {
+        box-shadow: none;
+        border: none;
+    }
+
+    .invoice-table,
+    .totals,
+    .invoice-note {
+        page-break-inside: avoid;
+    }
+}

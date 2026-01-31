@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas Especiales - Dimar Ortopedia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>Dimar Ortopedia</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="ofertas.html" class="active">Ofertas</a></li>
+                    <li><a href="institucional.html">Institucional</a></li>
+                    <li><a href="novedades.html">Novedades</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Carrito flotante modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-modal-content">
+            <button class="close-cart-btn">&times;</button>
+            <h2>🛒 Mi Carrito</h2>
+            <ul id="items-carrito" class="cart-items">
+                <li class="empty-cart">El carrito está vacío</li>
+            </ul>
+            <div class="cart-total">
+                <strong>Total: $<span id="total-carrito">0.00</span></strong>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <!-- Botón flotante del carrito -->
+    <button class="floating-cart-btn" id="toggle-cart-btn" aria-label="Abrir carrito">
+        🛒 <span class="cart-count" id="cart-count">0</span>
+    </button>
+
+    <main class="main-content container">
+        <h2>🔥 ¡Ofertas Imperdibles!</h2>
+        <aside class="sidebar">
+            <h3>Filtrar Ofertas</h3>
+            <div class="filter-group">
+                <p>... Filtros por Categoría y Precio ...</p>
+                <button class="clear-filters">Limpiar Filtros</button>
+            </div>
+        </aside>
+
+        <section class="product-grid">
+            <!-- Las tarjetas de ofertas se generan dinámicamente desde ofertas-dinamicas.js -->
+        </section>
+    </main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-content grid">
+            
+            <div class="footer-col about">
+                <h3>Dimar Ortopedia</h3>
+                <p>Su socio en movilidad y rehabilitación. Desde 1990, comprometidos con su bienestar y el de su familia.</p>
+                <p class="copyright-info">© 2023 Dimar Ortopedia. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-col logo" style="padding:20px 0 20px 400px ;">
+                <img src="/img/logo.png" alt="Logo Dimar Ortopedia" class="footer-logo" width="300px" height="100px" >
+            </div>
+            <div class="footer-content links"style="padding-bottom:20px;">
+                
+                <a href="index.html" class="active">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="ofertas.html">Ofertas</a>
+                <a href="institucional.html">Institucional</a>
+                <a href="novedades.html">Novedades</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+            
+            <a href="URL_DE_CONTACTO" class="floating-icon-btn" target="_blank" aria-label="Icono Flotante Fijo"></a>
+            
+            <div class="footer-col contact">
+                <p>📍 Naciones Unidas 319, Córdoba.</p>
+                <p>📞 (0351) - 3002662</p>
+                <p>✉️ dimarortopedia@hotmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/dimarortopedia" target="_blank" aria-label="Facebook">FB</a>
+                    <a href="https://www.instagram.com/dimarortopedia" target="_blank" aria-label="Instagram">IG</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Actualización de precios deshabilitada: stock-helper.js lo maneja -->
+    <!-- <script src="update-prices.js"></script> -->
+    <script src="stock-helper.js"></script>
+    <script src="productosC.js"></script>
+    <script src="ofertas-dinamicas.js"></script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Dimar Ortopedia</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .login-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .login-form h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: var(--font-family);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .admin-panel {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .admin-header h2 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .logout-btn {
+            padding: 0.6rem 1.2rem;
+            background-color: var(--color-oferta);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+
+        .stock-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .stock-table thead {
+            background-color: var(--background-light);
+        }
+
+        .stock-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .stock-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stock-table tbody tr:hover {
+            background-color: rgba(0, 123, 255, 0.05);
+        }
+
+        .stock-input,
+        .price-input {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .stock-input {
+            width: 70px;
+        }
+
+        .price-input {
+            width: 90px;
+        }
+
+        .stock-input:focus,
+        .price-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+        }
+
+        .stock-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .stock-high {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: #155724;
+        }
+
+        .stock-medium {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #856404;
+        }
+
+        .stock-low {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: #721c24;
+        }
+
+        .stock-critical {
+            background-color: rgba(220, 53, 69, 0.4);
+            color: #721c24;
+            font-weight: bold;
+        }
+
+        .btn-save {
+            padding: 0.8rem 1.5rem;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-save:hover {
+            background-color: #218838;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            animation: slideDown 0.3s ease;
+        }
+
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: #155724;
+            border: 1px solid #28a745;
+        }
+
+        .alert-error {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: #721c24;
+            border: 1px solid #dc3545;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), #0056b3);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0.5rem 0 0 0;
+        }
+
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .stock-table {
+                font-size: 0.9rem;
+            }
+
+            .stock-table th,
+            .stock-table td {
+                padding: 0.7rem;
+            }
+
+            .stock-input {
+                width: 60px;
+            }
+
+            .price-input {
+                width: 70px;
+            }
+        }
+
+        /* Estilos para Ofertas */
+        .offer-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .offer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .offer-header h2 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .offer-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .offer-table thead {
+            background-color: var(--background-light);
+        }
+
+        .offer-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .offer-table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .checkbox-col {
+            width: 50px;
+            text-align: center;
+        }
+
+        .checkbox-col input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .accordion-toggle {
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            padding: 0;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .accordion-toggle:hover {
+            color: #0056b3;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 1rem;
+            background-color: rgba(0, 123, 255, 0.05);
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+
+        .accordion-content.open {
+            display: block;
+        }
+
+        .accordion-content .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .accordion-content label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .accordion-content input {
+            width: 100%;
+            max-width: 300px;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .radio-group input[type="radio"] {
+            width: auto;
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+
+        .btn-apply-offer {
+            background-color: var(--color-oferta);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-apply-offer:hover {
+            background-color: #e01e3f;
+        }
+
+        .btn-remove-offer {
+            background-color: #6c757d;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-remove-offer:hover {
+            background-color: #5a6268;
+        }
+
+        .offer-badge {
+            display: inline-block;
+            background-color: var(--color-oferta);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .stock-table {
+                font-size: 0.9rem;
+            }
+
+            .stock-table th,
+            .stock-table td {
+                padding: 0.7rem;
+            }
+
+            .stock-input {
+                width: 60px;
+            }
+
+            .price-input {
+                width: 70px;
+            }
+
+            .accordion-content input {
+                max-width: 100%;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>Dimar Ortopedia - Panel Administrativo</h1>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <!-- Login Form -->
+        <div id="login-section" class="login-form">
+            <h2>🔐 Acceso de Operario</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" placeholder="Ingrese la contraseña" required>
+                </div>
+                <button type="submit" class="login-btn">Iniciar Sesión</button>
+            </form>
+            <p style="margin-top: 1rem; color: var(--secondary-color); font-size: 0.9rem;">
+                Contraseña: <strong>admin123</strong> (demo)
+            </p>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin-section" class="admin-panel hidden">
+            <div class="admin-header">
+                <h2>📊 Gestión de Stock</h2>
+                <button class="logout-btn" id="logout-btn">Cerrar Sesión</button>
+            </div>
+
+            <!-- Alerts -->
+            <div id="alert-container"></div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total de Productos</h3>
+                    <p class="value" id="total-productos">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Stock Total</h3>
+                    <p class="value" id="total-stock">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Productos Bajos</h3>
+                    <p class="value" id="low-stock">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Productos Sin Stock</h3>
+                    <p class="value" id="no-stock">0</p>
+                </div>
+            </div>
+
+            <!-- Stock Table -->
+            <table class="stock-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio Actual</th>
+                        <th>Nuevo Precio</th>
+                        <th>Stock Actual</th>
+                        <th>Nuevo Stock</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="stock-tbody">
+                </tbody>
+            </table>
+
+            <button class="btn-save" id="save-stock-btn">💾 Guardar Cambios</button>
+
+            <!-- Sección de Ofertas -->
+            <div class="offer-section">
+                <div class="offer-header">
+                    <h2>🎯 Gestión de Ofertas</h2>
+                </div>
+
+                <p style="color: var(--secondary-color); margin-bottom: 1.5rem;">
+                    Marque un producto para crear una oferta especial con descuento de precio o porcentaje.
+                </p>
+
+                <table class="offer-table">
+                    <thead>
+                        <tr>
+                            <th class="checkbox-col">Ofertar</th>
+                            <th>Producto</th>
+                            <th>Precio Base</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="offer-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer" style="margin-top: 3rem;">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Dimar Ortopedia. Panel Administrativo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>

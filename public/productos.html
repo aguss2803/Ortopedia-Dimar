@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Dimar Ortopedia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>Dimar Ortopedia</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" >Inicio</a></li>
+                    <li><a href="productos.html" class="active">Productos</a></li>
+                    <li><a href="ofertas.html">Ofertas</a></li>
+                    <li><a href="institucional.html">Institucional</a></li>
+                    <li><a href="novedades.html">Novedades</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <!-- Carrito flotante modal -->
+        <div id="cart-modal" class="cart-modal">
+            <div class="cart-modal-content">
+                <button class="close-cart-btn">&times;</button>
+                <h2>🛒 Mi Carrito</h2>
+                <ul id="items-carrito" class="cart-items">
+                    <li class="empty-cart">El carrito está vacío</li>
+                </ul>
+                <div class="cart-total">
+                    <strong>Total: $<span id="total-carrito">0.00</span></strong>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">Proceder al Pago</button>
+            </div>
+        </div>
+
+        <!-- Botón flotante del carrito -->
+        <button class="floating-cart-btn" id="toggle-cart-btn" aria-label="Abrir carrito">
+            🛒 <span class="cart-count" id="cart-count">0</span>
+        </button>
+
+        <aside class="sidebar">
+            <!-- Filtros -->
+            <h2>Filtros</h2>
+            <div class="filter-group">
+                <h3>Categorías</h3>
+                <ul id="category-filters">
+                    <li><input type="checkbox" id="cat-movilidad" value="movilidad"><label for="cat-movilidad">Movilidad</label></li>
+                    <li><input type="checkbox" id="cat-rehabilitacion" value="rehabilitacion"><label for="cat-rehabilitacion">Rehabilitación</label></li>
+                    <li><input type="checkbox" id="cat-ortesis" value="ortesis"><label for="cat-ortesis">Ortesis</label></li>
+                    <li><input type="checkbox" id="cat-piernas" value="piernas"><label for="cat-piernas">Miembros Inferiores</label></li>
+                    <li><input type="checkbox" id="cat-brazos" value="brazos"><label for="cat-brazos">Miembros Superiores</label></li>
+                </ul>
+            </div>
+            <div class="filter-group">
+                <h3>Precios</h3>
+                <p>Rango: $<span id="min-price-display">0</span> - $<span id="max-price-display">1000</span></p>
+                <input type="range" id="price-range" min="0" max="1000" value="1000">
+            </div>
+            <button class="clear-filters">Limpiar Filtros</button>
+        </aside>
+
+        <section class="product-grid">
+            <article class="product-card" data-category="movilidad" data-price="550">
+                <figure class="product-image">
+                    <img src="https://via.placeholder.com/250x200?text=Silla+de+Ruedas" alt="Silla de Ruedas Estándar">
+                    <figcaption>Silla de Ruedas Estándar</figcaption>
+                </figure>
+                <div class="product-info">
+                    <h3>Silla de Ruedas Estándar</h3>
+                    <p class="product-description">Ideal para uso diario, plegable y ligera.</p>
+                    <p class="product-price">$550.00</p>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="rehabilitacion" data-price="120">
+                <figure class="product-image">
+                    <img src="https://via.placeholder.com/250x200?text=Andador+Plegable" alt="Andador Plegable con Ruedas">
+                    <figcaption>Andador Plegable</figcaption>
+                </figure>
+                <div class="product-info">
+                    <h3>Andador Plegable con Ruedas</h3>
+                    <p class="product-description">Facilita el movimiento y brinda estabilidad.</p>
+                    <p class="product-price">$120.00</p>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="ortesis" data-price="80">
+                <figure class="product-image">
+                    <img src="https://via.placeholder.com/250x200?text=Rodillera+de+Compresion" alt="Rodillera de Compresión">
+                    <figcaption>Rodillera de Compresión</figcaption>
+                </figure>
+                <div class="product-info">
+                    <h3>Rodillera de Compresión Ajustable</h3>
+                    <p class="product-description">Soporte y alivio para lesiones de rodilla.</p>
+                    <p class="product-price">$80.00</p>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="movilidad" data-price="900">
+                <figure class="product-image">
+                    <img src="https://via.placeholder.com/250x200?text=Scooter+Electrico" alt="Scooter Eléctrico para Movilidad">
+                    <figcaption>Scooter Eléctrico</figcaption>
+                </figure>
+                <div class="product-info">
+                    <h3>Scooter Eléctrico de 3 Ruedas</h3>
+                    <p class="product-description">Ideal para largas distancias con comodidad.</p>
+                    <p class="product-price">$900.00</p>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="rehabilitacion" data-price="60">
+                <figure class="product-image">
+                    <img src="https://via.placeholder.com/250x200?text=Bandas+Resistencia" alt="Set de Bandas de Resistencia">
+                    <figcaption>Bandas de Resistencia</figcaption>
+                </figure>
+                <div class="product-info">
+                    <h3>Set de Bandas de Resistencia</h3>
+                    <p class="product-description">Para ejercicios de rehabilitación y fortalecimiento.</p>
+                    <p class="product-price">$60.00</p>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="piernas" data-price="45">
+                <figure class="product-image">
+                    <img src="https://via.placeholder.com/250x200?text=Tobillera+Ajustable" alt="Tobillera Ajustable">
+                    <figcaption>Tobillera Ajustable</figcaption>
+                </figure>
+                <div class="product-info">
+                    <h3>Tobillera Deportiva Ajustable</h3>
+                    <p class="product-description">Soporte firme para el tobillo durante la actividad.</p>
+                    <p class="product-price">$45.00</p>
+                    <button class="add-to-cart">Agregar al Carrito</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-content grid">
+            
+            <div class="footer-col about">
+                <h3>Dimar Ortopedia</h3>
+                <p>Su socio en movilidad y rehabilitación. Desde 1990, comprometidos con su bienestar y el de su familia.</p>
+                <p class="copyright-info">© 2023 Dimar Ortopedia. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-col logo" style="padding:20px 0 20px 400px ;">
+                <img src="/img/logo.png" alt="Logo Dimar Ortopedia" class="footer-logo" width="300px" height="100px" >
+            </div>
+            <div class="footer-content links"style="padding-bottom:20px;">
+                
+                <a href="index.html" class="active">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="ofertas.html">Ofertas</a>
+                <a href="institucional.html">Institucional</a>
+                <a href="novedades.html">Novedades</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+            
+            <a href="URL_DE_CONTACTO" class="floating-icon-btn" target="_blank" aria-label="Icono Flotante Fijo"></a>
+            
+            <div class="footer-col contact">
+                <p>📍 Naciones Unidas 319, Córdoba.</p>
+                <p>📞 (0351) - 3002662</p>
+                <p>✉️ dimarortopedia@hotmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/dimarortopedia" target="_blank" aria-label="Facebook">FB</a>
+                    <a href="https://www.instagram.com/dimarortopedia" target="_blank" aria-label="Instagram">IG</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Actualización de precios deshabilitada: stock-helper.js lo maneja -->
+    <!-- <script src="update-prices.js"></script> -->
+    <script src="stock-helper.js"></script>
+    <script src="productosC.js"></script>
+</body>
+</html>

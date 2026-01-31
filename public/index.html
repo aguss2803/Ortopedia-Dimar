@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Dimar Ortopedia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>Dimar Ortopedia</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="ofertas.html">Ofertas</a></li>
+                    <li><a href="institucional.html">Institucional</a></li>
+                    <li><a href="novedades.html">Novedades</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Carrito flotante modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-modal-content">
+            <button class="close-cart-btn">&times;</button>
+            <h2>🛒 Mi Carrito</h2>
+            <ul id="items-carrito" class="cart-items">
+                <li class="empty-cart">El carrito está vacío</li>
+            </ul>
+            <div class="cart-total">
+                <strong>Total: $<span id="total-carrito">0.00</span></strong>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <!-- Botón flotante del carrito -->
+    <button class="floating-cart-btn" id="toggle-cart-btn" aria-label="Abrir carrito">
+        🛒 <span class="cart-count" id="cart-count">0</span>
+    </button>
+
+    <main class="main-content container">
+        
+        <section class="hero-banner">
+            <h2>Cuidado y Movilidad en un Solo Lugar</h2>
+            <p>Somos una empresa familiar dedicada a brindarte el mejor servicio de salud y rehabilitación.</p>
+            <a href="productos.html" class="cta-button">Ver Productos Destacados</a>
+        </section>
+
+        <section class="featured-categories">
+            <h2>Explorá Nuestras Categorías Principales</h2>
+            <div class="category-grid">
+                <a href="productos.html?cat=movilidad" class="category-item">Movilidad y Ayudas Técnicas</a>
+                <a href="productos.html?cat=rehabilitacion" class="category-item">Ortesis y Rehabilitación</a>
+                <a href="productos.html?cat=salud" class="category-item">Salud y Cuidado Personal</a>
+            </div>
+        </section>
+
+        <section class="featured-products">
+            <h2>🔥 Ofertas de la Semana</h2>
+            <div class="product-grid">
+                <article class="product-card">
+                    <figure class="product-image">
+                        <img src="https://via.placeholder.com/250x200?text=Tensiómetro+Oferta" alt="Tensiómetro Digital">
+                    </figure>
+                    <div class="product-info">
+                        <h3>Tensiómetro Digital</h3>
+                        <p class="product-price old-price">$150.00</p>
+                        <p class="product-price new-price">$120.00</p>
+                        <button class="add-to-cart">¡Comprar Ahora!</button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <figure class="product-image">
+                        <img src="https://via.placeholder.com/250x200?text=Bota+Walker+Oferta" alt="Bota Walker Larga">
+                    </figure>
+                    <div class="product-info">
+                        <h3>Bota Walker Larga</h3>
+                        <p class="product-price old-price">$280.00</p>
+                        <p class="product-price new-price">$220.00</p>
+                        <button class="add-to-cart">¡Comprar Ahora!</button>
+                    </div>
+                </article>
+                <article class="product-card">
+                    <figure class="product-image">
+                        <img src="https://via.placeholder.com/250x200?text=Almohadon+Antiescara" alt="Almohadón Antiescaras">
+                    </figure>
+                    <div class="product-info">
+                        <h3>Almohadón Antiescaras</h3>
+                        <p class="product-price old-price">$90.00</p>
+                        <p class="product-price new-price">$75.00</p>
+                        <button class="add-to-cart">¡Comprar Ahora!</button>
+                    </div>
+                </article>
+            </div>
+            <a href="ofertas.html" class="see-more-link">Ver todas las ofertas »</a>
+        </section>
+
+    </main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-content grid">
+            
+            <div class="footer-col about">
+                <h3>Dimar Ortopedia</h3>
+                <p>Su socio en movilidad y rehabilitación. Desde 1990, comprometidos con su bienestar y el de su familia.</p>
+                <p class="copyright-info">© 2023 Dimar Ortopedia. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-col logo" style="padding:20px 0 20px 400px ;">
+                <img src="/img/logo.png" alt="Logo Dimar Ortopedia" class="footer-logo" width="300px" height="100px" >
+            </div>
+            <div class="footer-content links"style="padding-bottom:20px;">
+                
+                <a href="index.html" class="active">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="ofertas.html">Ofertas</a>
+                <a href="institucional.html">Institucional</a>
+                <a href="novedades.html">Novedades</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+            
+            <a href="URL_DE_CONTACTO" class="floating-icon-btn" target="_blank" aria-label="Icono Flotante Fijo"></a>
+            
+            <div class="footer-col contact">
+                <p>📍 Naciones Unidas 319, Córdoba.</p>
+                <p>📞 (0351) - 3002662</p>
+                <p>✉️ dimarortopedia@hotmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/dimarortopedia" target="_blank" aria-label="Facebook">FB</a>
+                    <a href="https://www.instagram.com/dimarortopedia" target="_blank" aria-label="Instagram">IG</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Actualización de precios deshabilitada: stock-helper.js lo maneja -->
+    <!-- <script src="update-prices.js"></script> -->
+    <script src="stock-helper.js"></script>
+    <script src="productosC.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

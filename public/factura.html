@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura - Dimar Ortopedia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>Dimar Ortopedia</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="ofertas.html">Ofertas</a></li>
+                    <li><a href="institucional.html">Institucional</a></li>
+                    <li><a href="novedades.html">Novedades</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container invoice-page">
+        <div id="invoice-box">
+            <div class="invoice-header">
+                <div>
+                    <h1>Factura de Venta</h1>
+                    <p class="invoice-num">N° Factura: <span id="invoice-number"></span></p>
+                </div>
+                <div class="invoice-date">
+                    <p>Fecha: <span id="current-date"></span></p>
+                    <p>Hora: <span id="current-time"></span></p>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Empresa -->
+            <section class="company-info">
+                <h3>Empresa</h3>
+                <p><strong>Dimar Ortopedia</strong></p>
+                <p>📍 Naciones Unidas 319, Córdoba</p>
+                <p>📞 (0351) - 3002662</p>
+                <p>✉️ dimarortopedia@hotmail.com</p>
+            </section>
+
+            <hr>
+
+            <!-- Datos del Cliente -->
+            <section class="client-info">
+                <h3>Datos del Cliente</h3>
+                <div class="form-group">
+                    <label for="client-name">Nombre del Cliente:</label>
+                    <input type="text" id="client-name" placeholder="Ingrese nombre del cliente" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="client-email">Email (opcional):</label>
+                    <input type="email" id="client-email" placeholder="email@ejemplo.com" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="client-phone">Teléfono (opcional):</label>
+                    <input type="tel" id="client-phone" placeholder="Teléfono de contacto" class="form-control">
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- Tabla de Productos -->
+            <section class="items-section">
+                <h3>Detalles de la Compra</h3>
+                <table id="items-table" class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Descripción</th>
+                            <th>Cantidad</th>
+                            <th>Precio Unitario</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="items-tbody">
+                    </tbody>
+                </table>
+            </section>
+
+            <hr>
+
+            <!-- Totales -->
+            <section class="totals-section">
+                <div class="totals">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span>$<span id="subtotal">0.00</span></span>
+                    </div>
+                    <div class="total-row">
+                        <span>IVA (21%):</span>
+                        <span>$<span id="tax">0.00</span></span>
+                    </div>
+                    <div class="total-row total-final">
+                        <span><strong>TOTAL FINAL:</strong></span>
+                        <span><strong>$<span id="total">0.00</span></strong></span>
+                    </div>
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- Botones -->
+            <section class="invoice-actions">
+                <button id="download-pdf-btn" class="btn-download-pdf">📥 Descargar PDF</button>
+                <button id="print-btn" class="btn-print">🖨️ Imprimir</button>
+                <a href="productos.html" class="btn-continue">← Continuar comprando</a>
+            </section>
+
+            <!-- Nota -->
+            <section class="invoice-note">
+                <p>Gracias por su compra. Esta factura es válida como comprobante de venta.</p>
+                <p class="text-muted">Generado digitalmente por Dimar Ortopedia</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-content grid">
+            
+            <div class="footer-col about">
+                <h3>Dimar Ortopedia</h3>
+                <p>Su socio en movilidad y rehabilitación. Desde 1990, comprometidos con su bienestar y el de su familia.</p>
+                <p class="copyright-info">© 2023 Dimar Ortopedia. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-col logo" style="padding:20px 0 20px 400px ;">
+                <img src="/img/logo.png" alt="Logo Dimar Ortopedia" class="footer-logo" width="300px" height="100px" >
+            </div>
+            <div class="footer-content links"style="padding-bottom:20px;">
+                
+                <a href="index.html" class="active">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="ofertas.html">Ofertas</a>
+                <a href="institucional.html">Institucional</a>
+                <a href="novedades.html">Novedades</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+            
+            <a href="URL_DE_CONTACTO" class="floating-icon-btn" target="_blank" aria-label="Icono Flotante Fijo"></a>
+            
+            <div class="footer-col contact">
+                <p>📍 Naciones Unidas 319, Córdoba.</p>
+                <p>📞 (0351) - 3002662</p>
+                <p>✉️ dimarortopedia@hotmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/dimarortopedia" target="_blank" aria-label="Facebook">FB</a>
+                    <a href="https://www.instagram.com/dimarortopedia" target="_blank" aria-label="Instagram">IG</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Librería jsPDF para generar PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="factura.js"></script>
+</body>
+</html>

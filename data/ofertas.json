@@ -1,0 +1,9 @@
+[
+  {
+    "id": "silla-de-ruedas-estandar",
+    "nombre": "Silla de Ruedas Estándar",
+    "tipo": "porcentaje",
+    "valor": 50,
+    "activa": true
+  }
+]
