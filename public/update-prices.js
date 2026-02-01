@@ -1,23 +1,25 @@
 // ========== SCRIPT PARA ACTUALIZAR PRECIOS Y STOCKS DESDE EL SERVIDOR ==========
 // Este script se ejecuta en todas las páginas que tengan productos
 
-// Función para convertir nombre a ID (normalizando acentos)
-function normalizarAID(nombre) {
-    return nombre
-        .toLowerCase()
-        .replace(/\(.*?\)/g, '') // Remover (30% OFF), etc
-        .trim()
-        // Remover acentos
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        // Remover caracteres especiales
-        .replace(/[^a-z0-9\s-]/g, '')
-        // Reemplazar espacios con guiones
-        .replace(/\s+/g, '-')
-        // Remover guiones múltiples
-        .replace(/-+/g, '-')
-        // Remover guiones al inicio y final
-        .replace(/^-+|-+$/g, '');
+// Usar el helper compartido `normalizarAID` si existe, sino definir un fallback
+if (typeof normalizarAID !== 'function') {
+    function normalizarAID(nombre) {
+        return String(nombre)
+            .toLowerCase()
+            .replace(/\(.*?\)/g, '') // Remover (30% OFF), etc
+            .trim()
+            // Remover acentos
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            // Remover caracteres especiales
+            .replace(/[^a-z0-9\s-]/g, '')
+            // Reemplazar espacios con guiones
+            .replace(/\s+/g, '-')
+            // Remover guiones múltiples
+            .replace(/-+/g, '-')
+            // Remover guiones al inicio y final
+            .replace(/^-+|-+$/g, '');
+    }
 }
 
 async function actualizarProductosDesdeServidor() {

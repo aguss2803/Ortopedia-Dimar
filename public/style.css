@@ -34,6 +34,13 @@ body {
     padding: 0 var(--spacing-md);
 }
 
+.container1 {  
+    margin: 0 auto;
+    padding: 0px 0px 0px 520px;
+    display: flex;
+    flex-direction: row;
+}
+
 h1, h2, h3 {
     margin-bottom: var(--spacing-md);
 }

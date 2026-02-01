@@ -79,7 +79,13 @@ function generarTarjetasOfertas() {
         card.setAttribute('data-category', 'oferta');
         card.setAttribute('data-price', precioOferta);
         
+        // Añadir badge de oferta y stock
+        const offerBadgeHtml = (oferta.tipo === 'porcentaje')
+            ? `<div class="offer-badge"><span class="offer-icon">🔥</span> <strong>- ${oferta.valor}%</strong></div>`
+            : `<div class="offer-badge"><span class="offer-icon">🔥</span> <strong>Oferta $${oferta.valor.toFixed(2)}</strong></div>`;
+
         card.innerHTML = `
+            ${offerBadgeHtml}
             <figure class="product-image">
                 <img src="https://via.placeholder.com/250x200?text=${encodeURIComponent(producto.nombre)}" alt="${producto.nombre}">
             </figure>
@@ -88,6 +94,7 @@ function generarTarjetasOfertas() {
                 <p class="product-description">Oferta especial</p>
                 <p class="product-price old-price">$${precioOriginal.toFixed(2)}</p>
                 <p class="product-price new-price">$${precioOferta.toFixed(2)}</p>
+                <div class="product-stock">${obtenerBadgeDisponibilidad(producto.stock)}</div>
                 <button class="add-to-cart">Agregar al Carrito</button>
             </div>
         `;

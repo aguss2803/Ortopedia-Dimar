@@ -94,31 +94,82 @@ function actualizarStockYPreciosEnTarjetas() {
         const titulo = card.querySelector('h3');
         if (!titulo) return;
         
-        // Crear ID desde el nombre del producto normalizando acentos
-        const productoId = titulo.textContent.toLowerCase()
+        // Crear ID desde el nombre del producto usando el helper compartido
+        const productoId = (typeof normalizarAID === 'function') ? normalizarAID(titulo.textContent) : titulo.textContent.toLowerCase()
             .replace(/\(.*?\)/g, '') // Remover ofertas
             .trim()
-            // Remover acentos
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '')
             .replace(/\s+/g, '-');
         
         console.log(`📦 Producto: "${titulo.textContent}" → ID: "${productoId}"`);
         
-        // Actualizar PRECIO
-        const precio = obtenerPrecio(productoId);
-        console.log(`💰 Precio obtenido para ${productoId}: $${precio.toFixed(2)}`);
-        
-        const precioElements = card.querySelectorAll('.product-price');
-        if (precioElements.length > 0) {
-            // Si hay clase new-price, actualizar la última
-            const newPriceEl = card.querySelector('.product-price.new-price');
-            if (newPriceEl) {
-                newPriceEl.textContent = `$${precio.toFixed(2)}`;
-            } else {
-                // Si no, actualizar el último
-                precioElements[precioElements.length - 1].textContent = `$${precio.toFixed(2)}`;
+        // Actualizar PRECIO y mostrar oferta si aplica
+        const precioFinal = obtenerPrecio(productoId);
+        const stockData = cargarStockData();
+        const productoObj = stockData.find(p => p.id === productoId);
+        const precioOriginal = productoObj ? productoObj.precio : precioFinal;
+
+        // Comprobar oferta activa
+        let ofertaActiva = null;
+        const ofertasLocal = localStorage.getItem(OFERTAS_KEY);
+        if (ofertasLocal) {
+            const ofertas = JSON.parse(ofertasLocal);
+            ofertaActiva = ofertas.find(o => o.id === productoId && o.activa);
+        }
+
+        // Asegurar elementos de precio: old-price (tachado) y new-price
+        const priceContainer = card.querySelector('.product-info') || card;
+        let oldPriceEl = card.querySelector('.product-price.old-price');
+        let newPriceEl = card.querySelector('.product-price.new-price');
+
+        if (ofertaActiva) {
+            if (!oldPriceEl) {
+                oldPriceEl = document.createElement('p');
+                oldPriceEl.className = 'product-price old-price';
+                priceContainer.insertBefore(oldPriceEl, priceContainer.firstChild);
             }
+            if (!newPriceEl) {
+                newPriceEl = document.createElement('p');
+                newPriceEl.className = 'product-price new-price';
+                priceContainer.appendChild(newPriceEl);
+            }
+            oldPriceEl.textContent = `$${precioOriginal.toFixed(2)}`;
+            newPriceEl.textContent = `$${precioFinal.toFixed(2)}`;
+
+            // Mostrar badge de oferta (porcentaje o precio)
+            let offerBadge = card.querySelector('.offer-badge');
+            if (!offerBadge) {
+                offerBadge = document.createElement('div');
+                offerBadge.className = 'offer-badge';
+                // Insertar al inicio del card
+                const info = card.querySelector('.product-image') || card.querySelector('.product-info');
+                if (info) info.parentNode.insertBefore(offerBadge, info);
+                else card.insertBefore(offerBadge, card.firstChild);
+            }
+            if (ofertaActiva.tipo === 'porcentaje') {
+                offerBadge.innerHTML = `<span class="offer-icon">🔥</span> <strong>- ${ofertaActiva.valor}%</strong>`;
+            } else {
+                offerBadge.innerHTML = `<span class="offer-icon">🔥</span> <strong>Oferta $${ofertaActiva.valor.toFixed(2)}</strong>`;
+            }
+        } else {
+            // No hay oferta: limpiar elementos de oferta y mostrar solo precio normal
+            if (oldPriceEl) oldPriceEl.remove();
+            if (newPriceEl) newPriceEl.remove();
+            const precioElements = card.querySelectorAll('.product-price');
+            if (precioElements.length > 0) {
+                // actualizar el último elemento disponible
+                precioElements[precioElements.length - 1].textContent = `$${precioOriginal.toFixed(2)}`;
+            } else {
+                // crear si no existe
+                const priceEl = document.createElement('p');
+                priceEl.className = 'product-price';
+                priceEl.textContent = `$${precioOriginal.toFixed(2)}`;
+                priceContainer.appendChild(priceEl);
+            }
+
+            const existingBadge = card.querySelector('.offer-badge');
+            if (existingBadge) existingBadge.remove();
         }
         
         // Obtener stock
@@ -227,6 +278,33 @@ style.textContent = `
         color: #721c24;
         font-weight: bold;
     }
+
+    .offer-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.6rem;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #ffecd1, #ffd1d1);
+        color: #8b0000;
+        font-weight: bold;
+        margin: 0.5rem;
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        z-index: 4;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .offer-icon {
+        font-size: 1.1rem;
+        transform: translateY(-1px);
+    }
+
+    .product-card { position: relative; }
+
+    .product-price.old-price { text-decoration: line-through; color: #888; margin: 0; }
+    .product-price.new-price { color: #d9534f; font-weight: bold; margin: 0; }
 `;
 document.head.appendChild(style);
 

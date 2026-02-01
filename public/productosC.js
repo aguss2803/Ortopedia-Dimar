@@ -142,10 +142,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const productCard = e.target.closest('.product-card');
             const nombre = productCard.querySelector('h3').textContent;
             
-            // Crear ID desde el nombre
-            const id = nombre.toLowerCase()
+            // Crear ID desde el nombre usando el helper compartido
+            const id = (typeof normalizarAID === 'function') ? normalizarAID(nombre) : nombre.toLowerCase()
                 .replace(/\(.*?\)/g, '') // Remover ofertas
                 .trim()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // Remover acentos
                 .replace(/\s+/g, '-');
             
             // Validar stock disponible
